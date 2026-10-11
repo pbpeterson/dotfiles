@@ -1,0 +1,98 @@
+# herdr configuration. Mirrors the habits from tmux/tmux.conf.
+# Linked to ~/.config/herdr/config.toml by install.sh.
+# Apply changes with `herdr server reload-config` or prefix+r.
+
+onboarding = false
+
+[theme]
+name = "kanagawa"
+auto_switch = false
+
+[terminal]
+# New panes, tabs and workspaces open in the current directory (tmux -c "#{pane_current_path}")
+new_cwd = "follow"
+
+[keys]
+# Same prefix as tmux
+prefix = "ctrl+s"
+
+# Config
+reload_config = ["prefix+r", "alt+r"]
+toggle_sidebar = ["prefix+b", "prefix+t"]
+
+# Tabs (tmux windows)
+new_tab = ["prefix+c", "alt+t"]
+switch_tab = ["prefix+1..9", "alt+1..9"]
+previous_tab = ["prefix+p", "alt+shift+["]
+next_tab = ["prefix+n", "alt+shift+]"]
+move_tab_previous = "ctrl+shift+left"
+move_tab_next = "ctrl+shift+right"
+close_tab = "prefix+shift+x"
+
+# Panes: splits
+split_vertical = ["prefix+|", "prefix+shift+backslash"]
+split_horizontal = "prefix+minus"
+
+# Panes: navigation
+focus_pane_left = ["prefix+h", "alt+h"]
+focus_pane_down = ["prefix+j", "alt+j"]
+focus_pane_up = ["prefix+k", "alt+k"]
+focus_pane_right = ["prefix+l", "alt+l"]
+
+# Panes: resize with prefix+HJKL
+resize_pane_left = "prefix+shift+h"
+resize_pane_down = "prefix+shift+j"
+resize_pane_up = "prefix+shift+k"
+resize_pane_right = "prefix+shift+l"
+
+# Panes: management
+close_pane = ["prefix+x", "alt+w"]
+zoom = "prefix+z"
+
+# Scrollback (tmux copy mode)
+edit_scrollback = ["prefix+e", "prefix+v"]
+
+# Workspaces (tmux sessions)
+workspace_picker = ["prefix+w", "prefix+shift+s"]
+rename_workspace = ["prefix+shift+w", "prefix+shift+r"]
+new_workspace = "prefix+shift+n"
+
+# prefix+g and prefix+shift+g go to the popups below
+goto = "prefix+f"
+new_worktree = "prefix+ctrl+g"
+
+[[keys.command]]
+key = "prefix+g"
+type = "popup"
+command = "lazygit"
+description = "lazygit"
+width = "80%"
+height = "80%"
+
+[[keys.command]]
+key = "prefix+shift+g"
+type = "popup"
+command = "zsh -l"
+description = "scratch shell"
+width = "80%"
+height = "80%"
+
+[ui]
+mouse_capture = true
+copy_on_select = true
+tab_bar_position = "top"
+# tmux-style internal splitters
+pane_outer_borders = false
+pane_gaps = false
+# Status: cpu │ battery │ time (same order as the tmux status bar)
+tab_bar_right_separator = " │ "
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "command", command = "ps -A -o %cpu= | awk -v n=$(sysctl -n hw.ncpu) '{s+=$1} END {printf \"󰻠 %.0f%%\", s/n}'", interval_seconds = 15, timeout_seconds = 2 },
+  { type = "command", command = "pmset -g batt | grep -Eo '[0-9]+%' | sed 's/^/󰁹 /'", interval_seconds = 60, timeout_seconds = 2 },
+  { type = "datetime", format = " %I:%M %p" },
+]
+
+[advanced]
+# Large scrollback for Claude Code output (tmux history-limit 250000)
+scrollback_limit_bytes = 50000000

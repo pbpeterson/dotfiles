@@ -26,6 +26,7 @@ LINKS=(
     "nvim|.config/nvim"
     "wezterm/wezterm.lua|.wezterm.lua"
     "kitty/kitty.conf|.config/kitty/kitty.conf"
+    "herdr/config.toml|.config/herdr/config.toml"
 )
 
 usage() {

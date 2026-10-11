@@ -34,6 +34,8 @@ dotfiles/
 │   └── wezterm.lua
 ├── kitty/
 │   └── kitty.conf
+├── herdr/
+│   └── config.toml          # same keys as tmux
 └── scripts/
     └── install-lsp-tools.sh # run by hand, never linked
 ```
@@ -53,6 +55,7 @@ dotfiles/
 | `nvim/` | `~/.config/nvim` |
 | `wezterm/wezterm.lua` | `~/.wezterm.lua` |
 | `kitty/kitty.conf` | `~/.config/kitty/kitty.conf` |
+| `herdr/config.toml` | `~/.config/herdr/config.toml` |
 
 `scripts/` is not linked. The alias `lspup` runs `scripts/install-lsp-tools.sh` through `$DOTFILES`, which `zsh/zshrc` sets from its own real path. The repo can live in any directory.
 
