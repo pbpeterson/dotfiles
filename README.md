@@ -20,7 +20,6 @@ dotfiles/
 ├── tmux/
 │   ├── tmux.conf
 │   └── bin/
-│       ├── tmux-agents      # dashboard of AI agent panes
 │       └── tmux-project     # project and session creator
 ├── nvim/                    # LazyVim config
 │   ├── init.lua
@@ -51,7 +50,6 @@ dotfiles/
 | `zsh/p10k.zsh` | `~/.p10k.zsh` |
 | `tmux/tmux.conf` | `~/.tmux.conf` |
 | `tmux/bin/tmux-project` | `~/.local/bin/tmux-project` |
-| `tmux/bin/tmux-agents` | `~/.local/bin/tmux-agents` |
 | `nvim/` | `~/.config/nvim` |
 | `wezterm/wezterm.lua` | `~/.wezterm.lua` |
 | `kitty/kitty.conf` | `~/.config/kitty/kitty.conf` |
@@ -143,7 +141,6 @@ Key bindings from fzf: `Ctrl+R` history search, `Ctrl+T` file search, `Alt+C` di
 | `prefix + y` | Send input to all panes of the window |
 | `prefix + g` | lazygit popup |
 | `prefix + G` | Scratch session popup |
-| `prefix + a` | Agent dashboard (`tmux-agents`) |
 | `prefix + n` | New project session (`tmux-project`) |
 | `prefix + S`, `prefix + w` | Choose a session |
 | `prefix + N`, `prefix + R` | New session, rename session |

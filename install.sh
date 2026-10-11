@@ -22,7 +22,6 @@ LINKS=(
     "zsh/p10k.zsh|.p10k.zsh"
     "tmux/tmux.conf|.tmux.conf"
     "tmux/bin/tmux-project|.local/bin/tmux-project"
-    "tmux/bin/tmux-agents|.local/bin/tmux-agents"
     "nvim|.config/nvim"
     "wezterm/wezterm.lua|.wezterm.lua"
     "kitty/kitty.conf|.config/kitty/kitty.conf"
