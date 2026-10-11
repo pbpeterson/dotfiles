@@ -53,7 +53,7 @@ zoom = "prefix+z"
 edit_scrollback = ["prefix+e", "prefix+v"]
 
 # Workspaces (tmux sessions)
-workspace_picker = ["prefix+w", "prefix+shift+s"]
+workspace_picker = ["prefix+s", "prefix+w", "prefix+shift+s"]
 rename_workspace = ["prefix+shift+w", "prefix+shift+r"]
 new_workspace = "prefix+shift+n"
 
