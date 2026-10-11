@@ -58,6 +58,7 @@ alias ports="lsof -iTCP -sTCP:LISTEN -n -P"
 # Tmux
 # ============================================================================
 alias tp="tmux-project"
+alias hp="herdr-project"
 
 # Tmux - Prompt for session and window name before starting
 tmux() {

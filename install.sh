@@ -26,6 +26,7 @@ LINKS=(
     "wezterm/wezterm.lua|.wezterm.lua"
     "kitty/kitty.conf|.config/kitty/kitty.conf"
     "herdr/config.toml|.config/herdr/config.toml"
+    "herdr/bin/herdr-project|.local/bin/herdr-project"
 )
 
 usage() {

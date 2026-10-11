@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# herdr version of tmux-project: one workspace with the same four tabs.
+
+# Parent dir holding grouped projects (e.g. ~/code/wekoos/crm).
+# Override per-machine: export TMUX_PROJECT_ROOT="$HOME/whatever" in a non-committed rc.
+ROOT="${TMUX_PROJECT_ROOT:-$HOME/code}"
+
+# Root of the dotfiles repo, from the real path of this script.
+REPO="$(cd "$(dirname "$(realpath "$0")")/../.." && pwd)"
+
+# The CLI talks to the server socket, so the server must already run.
+if [[ "$(herdr status server 2>/dev/null)" != *"status: running"* ]]; then
+  echo "herdr server is not running. Start herdr first." >&2
+  exit 1
+fi
+
+# List dotfiles plus the grouped projects (parent/group/repo).
+DIR=$({ echo "$REPO"; [ -d "$ROOT" ] && fd --type d --min-depth 2 --max-depth 2 . "$ROOT"; } \
+  | fzf --prompt="Project dir: ")
+[ -z "$DIR" ] && exit 0
+
+DEFAULT_NAME=$(basename "$DIR")
+read -rp "Workspace name [$DEFAULT_NAME]: " NAME
+NAME="${NAME:-$DEFAULT_NAME}"
+
+# The new workspace comes with one tab. It becomes the "server" tab.
+CREATED=$(herdr workspace create --cwd "$DIR" --label "$NAME" --no-focus)
+WS=$(jq -r '.result.workspace.workspace_id' <<<"$CREATED")
+FIRST_TAB=$(jq -r '.result.tab.tab_id' <<<"$CREATED")
+
+herdr tab rename "$FIRST_TAB" server >/dev/null
+for label in nvim claude shell; do
+  herdr tab create --workspace "$WS" --cwd "$DIR" --label "$label" --no-focus >/dev/null
+done
+
+herdr workspace focus "$WS" >/dev/null
+herdr tab focus "$FIRST_TAB" >/dev/null
+
+# Outside herdr, attach a client to show the new workspace.
+if [ -z "${HERDR_PANE_ID:-}" ]; then
+  exec herdr
+fi

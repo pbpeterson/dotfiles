@@ -34,7 +34,9 @@ dotfiles/
 ├── kitty/
 │   └── kitty.conf
 ├── herdr/
-│   └── config.toml          # same keys as tmux
+│   ├── config.toml          # same keys as tmux
+│   └── bin/
+│       └── herdr-project    # project and workspace creator
 └── scripts/
     └── install-lsp-tools.sh # run by hand, never linked
 ```
@@ -54,6 +56,7 @@ dotfiles/
 | `wezterm/wezterm.lua` | `~/.wezterm.lua` |
 | `kitty/kitty.conf` | `~/.config/kitty/kitty.conf` |
 | `herdr/config.toml` | `~/.config/herdr/config.toml` |
+| `herdr/bin/herdr-project` | `~/.local/bin/herdr-project` |
 
 `scripts/` is not linked. The alias `lspup` runs `scripts/install-lsp-tools.sh` through `$DOTFILES`, which `zsh/zshrc` sets from its own real path. The repo can live in any directory.
 
@@ -115,6 +118,7 @@ Key bindings from fzf: `Ctrl+R` history search, `Ctrl+T` file search, `Alt+C` di
 | `fbr`, `fco`, `fshow`, `fstash` | Fuzzy git branch, commit, log and stash browsers |
 | `gadd`, `gdiff`, `greset` | Fuzzy git add, diff and unstage |
 | `tp` | Run `tmux-project` |
+| `hp` | Run `herdr-project` |
 | `e` | Open Neovim |
 | `nv` | Open Neovim with the `nvim_native` config |
 | `lspup` | Run `scripts/install-lsp-tools.sh` |
