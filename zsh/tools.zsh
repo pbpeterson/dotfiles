@@ -22,7 +22,7 @@ _cached_eval() {
 # ============================================================================
 _cached_eval fzf "fzf --zsh"
 
-# Kanagawa wave theme colors (matches nvim/wezterm/tmux)
+# Dracula theme colors (matches nvim/kitty/tmux)
 export FZF_DEFAULT_OPTS='
   --height 40%
   --layout=reverse
@@ -31,11 +31,11 @@ export FZF_DEFAULT_OPTS='
   --marker="*"
   --pointer="▶"
   --prompt="❯ "
-  --color=fg:#DCD7BA,bg:#16161D,hl:#957FB8
-  --color=fg+:#DCD7BA,bg+:#2D4F67,hl+:#7E9CD8
-  --color=info:#7E9CD8,prompt:#7FB4CA,pointer:#7FB4CA
-  --color=marker:#98BB6C,spinner:#98BB6C,header:#98BB6C
-  --color=border:#54546D
+  --color=fg:#F8F8F2,bg:#282A36,hl:#BD93F9
+  --color=fg+:#F8F8F2,bg+:#44475A,hl+:#BD93F9
+  --color=info:#FFB86C,prompt:#50FA7B,pointer:#FF79C6
+  --color=marker:#FF79C6,spinner:#FFB86C,header:#6272A4
+  --color=border:#6272A4
 '
 
 # Use fd for fzf (faster than find)

@@ -125,7 +125,7 @@ Key bindings from fzf: `Ctrl+R` history search, `Ctrl+T` file search, `Alt+C` di
 
 ## tmux
 
-- Prefix: `C-s`. Theme: Kanagawa colours, written in `tmux/tmux.conf`. Status bar at the top.
+- Prefix: `C-s`. Theme: Dracula colours, written in `tmux/tmux.conf`. Status bar at the top.
 - Plugins: `tpm`, `tmux-fzf`, `tmux-cpu`, `tmux-battery`.
 - The plugins live in `~/.tmux/plugins`, outside this repo. `~/.tmux` is a real directory, not a link. TPM installs and updates the plugins there, so the repo stays clean. `tmux/plugins/` is in `.gitignore` as a guard.
 - tmux must read only `~/.tmux.conf`. If `~/.config/tmux/tmux.conf` exists, tmux loads a second config and TPM moves its plugin path. `./install.sh status` reports that as an error.
@@ -154,7 +154,7 @@ Key bindings from fzf: `Ctrl+R` history search, `Ctrl+T` file search, `Alt+C` di
 
 ## Neovim
 
-- LazyVim with the extras listed in `nvim/lazyvim.json`. Colour scheme: Kanagawa.
+- LazyVim with the extras listed in `nvim/lazyvim.json`. Colour scheme: Dracula.
 - Native LSP (`vim.lsp.enable`), no mason. Server configs are in `nvim/lsp/`: `vtsls`, `denols`, `tailwindcss`, `lua_ls`, `jsonls`, `marksman`. `scripts/install-lsp-tools.sh` installs the servers.
 - Plugin specs are in `nvim/lua/plugins/`: fff picker, snacks, conform, blink.cmp, nvim-lint, nvim-dap, image.nvim, nvim-silicon, nvim-spider, zen-mode, twilight.
 - `nvim/lua/plugins/lsp/autotag.lua` is **not loaded**. lazy.nvim imports only the files directly in `nvim/lua/plugins/`.
@@ -162,7 +162,7 @@ Key bindings from fzf: `Ctrl+R` history search, `Ctrl+T` file search, `Alt+C` di
 
 ## Terminals
 
-- `wezterm/wezterm.lua` and `kitty/kitty.conf` hold the same settings: JetBrainsMono Nerd Font, size 18, Kanagawa colours. Keep them in sync by hand.
+- `wezterm/wezterm.lua` and `kitty/kitty.conf` hold the same settings: JetBrainsMono Nerd Font, size 18, Dracula colours. Keep them in sync by hand.
 - kitty reloads its config when the file changes.
 
 ## Files that programs rewrite
@@ -176,7 +176,6 @@ Programs write into this repo through the links. Expect diffs in these files:
 
 ## Files outside this repo that the configs expect
 
-- `~/Library/Application Support/silicon/themes/kanagawa-wave.tmTheme` — theme for `codeshot` and nvim-silicon.
 - `~/Library/LaunchAgents/com.caffeinate.plist` — used by the aliases `caf-start`, `caf-stop` and `caf-status`.
 - `~/.config/nvim_native/` — second Neovim config, used by the alias `nv`.
 - `~/.zshrc.local` — secrets and local settings.
@@ -197,5 +196,5 @@ MIT License - Feel free to use and modify as needed.
 - [Oh My Zsh](https://ohmyz.sh/)
 - [Powerlevel10k](https://github.com/romkatv/powerlevel10k)
 - [LazyVim](https://www.lazyvim.org/)
-- [Kanagawa](https://github.com/rebelot/kanagawa.nvim)
+- [Dracula](https://draculatheme.com/)
 - [TPM](https://github.com/tmux-plugins/tpm)

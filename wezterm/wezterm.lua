@@ -19,46 +19,43 @@ config.window_frame = {
 	font_size = 18.0,
 }
 
--- Theme: Kanagawa Wave (canonical palette, defined inline so colors are exact/stable).
--- WezTerm ships a built-in "Kanagawa (Gogh)" scheme with this same wave palette,
--- but a custom color_schemes entry guarantees the exact hex values regardless of build.
+-- Theme: Dracula (official palette, same as kitty/kitty.conf; defined inline so
+-- colors are exact/stable regardless of the WezTerm build).
 config.color_schemes = {
-	["Kanagawa Wave"] = {
-		-- Deeper sumiInk0 background to match the Neovim editor (uniform across
-		-- terminal, tmux (transparent, inherits this), and nvim).
-		background = "#16161D",
-		foreground = "#DCD7BA",
+	["Dracula Official"] = {
+		background = "#282A36",
+		foreground = "#F8F8F2",
 
-		cursor_bg = "#C8C093",
-		cursor_fg = "#16161D",
-		cursor_border = "#C8C093",
+		cursor_bg = "#F8F8F2",
+		cursor_fg = "#282A36",
+		cursor_border = "#F8F8F2",
 
-		selection_bg = "#2D4F67",
-		selection_fg = "#C8C093",
+		selection_bg = "#44475A",
+		selection_fg = "#FFFFFF",
 
 		ansi = {
-			"#090618", -- black
-			"#C34043", -- red
-			"#76946A", -- green
-			"#C0A36E", -- yellow
-			"#7E9CD8", -- blue
-			"#957FB8", -- magenta
-			"#6A9589", -- cyan
-			"#C8C093", -- white
+			"#21222C", -- black
+			"#FF5555", -- red
+			"#50FA7B", -- green
+			"#F1FA8C", -- yellow
+			"#BD93F9", -- blue
+			"#FF79C6", -- magenta
+			"#8BE9FD", -- cyan
+			"#F8F8F2", -- white
 		},
 		brights = {
-			"#727169", -- bright black
-			"#E82424", -- bright red
-			"#98BB6C", -- bright green
-			"#E6C384", -- bright yellow
-			"#7FB4CA", -- bright blue
-			"#938AA9", -- bright magenta
-			"#7AA89F", -- bright cyan
-			"#DCD7BA", -- bright white
+			"#6272A4", -- bright black
+			"#FF6E6E", -- bright red
+			"#69FF94", -- bright green
+			"#FFFFA5", -- bright yellow
+			"#D6ACFF", -- bright blue
+			"#FF92DF", -- bright magenta
+			"#A4FFFF", -- bright cyan
+			"#FFFFFF", -- bright white
 		},
 	},
 }
-config.color_scheme = "Kanagawa Wave"
+config.color_scheme = "Dracula Official"
 
 -- RESIZE not NONE: same look (no title bar), but with NONE macOS can't resize
 -- the window at all -- maximize() on startup silently fails (wezterm #3299).

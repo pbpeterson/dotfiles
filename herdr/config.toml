@@ -5,7 +5,7 @@
 onboarding = false
 
 [theme]
-name = "kanagawa"
+name = "dracula"
 auto_switch = false
 
 [terminal]
