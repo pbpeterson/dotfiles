@@ -57,6 +57,12 @@ workspace_picker = ["prefix+s", "prefix+w", "prefix+shift+s"]
 rename_workspace = ["prefix+shift+w", "prefix+shift+r"]
 new_workspace = "prefix+shift+n"
 
+# Navigate mode (workspace picker): j/k move the workspace list, h/l move panes
+navigate_workspace_up = ["up", "k"]
+navigate_workspace_down = ["down", "j"]
+navigate_pane_up = "ctrl+k"
+navigate_pane_down = "ctrl+j"
+
 # prefix+g and prefix+shift+g go to the popups below
 goto = "prefix+f"
 new_worktree = "prefix+ctrl+g"
