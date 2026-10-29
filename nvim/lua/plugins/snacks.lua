@@ -2,6 +2,20 @@
 -- Smooth scrolling is disabled for better performance
 local constants = require("config.constants")
 
+-- Snacks centers each header line on its own, which breaks multi-line art.
+-- Pad every line to the same display width so the art stays aligned.
+local function pad_lines(text)
+  local lines = vim.split(text, "\n")
+  local width = 0
+  for _, line in ipairs(lines) do
+    width = math.max(width, vim.fn.strdisplaywidth(line))
+  end
+  for i, line in ipairs(lines) do
+    lines[i] = line .. string.rep(" ", width - vim.fn.strdisplaywidth(line))
+  end
+  return table.concat(lines, "\n")
+end
+
 return {
   -- Disable noice.nvim (replaced by snacks notifier/input)
   { "folke/noice.nvim", enabled = false },
@@ -76,21 +90,26 @@ return {
       },
       dashboard = {
         preset = {
-          header = [[
+          header = pad_lines([[
 
-   /\                 /\
-  / \'._   (\_/)   _.'/ \
- /_.''._'--('.')--'_.''._\
- | \_ / `;=/ " \=;` \ _/ |
-  \/ `\__|`\___/`|__/`  \/
-          \(/|\)/
-           " ` "
+           ⣸                        ⣇
+          ⣠⣿⣄         ⣾  ⣷         ⣠⣿⣄
+        ⣠⣾⣿⣿⣿⣷⡀       ⣿⣆⣰⣿       ⢀⣾⣿⣿⣿⣷⣄
+     ⢀⣤⣾⣿⣿⣿⣿⣿⣿⣿⣦⣄⡀  ⢀⣸⣿⣿⣿⣿⣇⡀  ⢀⣠⣴⣿⣿⣿⣿⣿⣿⣿⣷⣤⡀
+   ⣀⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⣀
+ ⠒⠘⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠃⠒
+   ⢹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡏
+    ⣿⣿⡿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⢿⣿⣿
+    ⢹⠏ ⠈⣿⣿⣿⡿⢿⣿⣿⣿⠏  ⠹⣿⣿⣿⣿⣿⣿⣿⣿⠏  ⠹⣿⣿⣿⡿⢿⣿⣿⣿⠁ ⠹⡏
+    ⠈   ⠸⣿⠏  ⢻⣿⡏    ⠸⣿⣿⣿⣿⣿⣿⠇    ⢹⣿⡟  ⠹⣿⠇   ⠁
+         ⠛    ⠻      ⠹⣿⣿⣿⣿⠏      ⠟    ⠛
+                      ⢻⣿⣿⡟
+                       ⠃⠘
 
- ╭─────────────────────────╮
- │      D R A C U L A      │
- ╰─────────────────────────╯
-     a dark theme for vim
-]],
+           ╭─────────────────────────╮
+           │      D R A C U L A      │
+           ╰─────────────────────────╯
+               a dark theme for vim]]),
           pick = function(cmd, opts)
             return LazyVim.pick(cmd, opts)()
           end,
