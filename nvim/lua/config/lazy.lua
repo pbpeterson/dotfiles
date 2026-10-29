@@ -30,7 +30,7 @@ require("lazy").setup({
     version = false, -- always use the latest git commit
     -- version = "*", -- try installing the latest stable version for plugins that support semver
   },
-  install = { colorscheme = { "kanagawa", "habamax" } },
+  install = { colorscheme = { "dracula", "habamax" } },
   checker = {
     -- Check for plugin updates so :Lazy shows pending updates. notify=false keeps
     -- it quiet (no startup popup); the update list still populates.

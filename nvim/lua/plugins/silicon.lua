@@ -10,10 +10,9 @@ return {
   main = "nvim-silicon",
   opts = {
     to_clipboard = true,
-    -- Kanagawa Wave theme to match the editor/WezTerm. Passed as a path so it
-    -- works without building silicon's theme cache; bg pinned to sumiInk0.
-    theme = vim.fn.expand("~/Library/Application Support/silicon/themes/kanagawa-wave.tmTheme"),
-    background = "#16161D",
+    -- Built-in Dracula theme to match the editor and kitty.
+    theme = "Dracula",
+    background = "#282A36",
     line_offset = function(args)
       return args.line1
     end,
