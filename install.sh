@@ -25,6 +25,7 @@ LINKS=(
     "nvim|.config/nvim"
     "wezterm/wezterm.lua|.wezterm.lua"
     "kitty/kitty.conf|.config/kitty/kitty.conf"
+    "kitty/macos-launch-services-cmdline|.config/kitty/macos-launch-services-cmdline"
     "herdr/config.toml|.config/herdr/config.toml"
     "herdr/bin/herdr-project|.local/bin/herdr-project"
 )
