@@ -1,0 +1,13 @@
+{
+  "name": "claude-change",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Switch the Claude Code account without a new browser login.",
+  "bin": {
+    "claude-change": "./change.mjs"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.8.1"
+  }
+}

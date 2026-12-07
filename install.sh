@@ -28,6 +28,7 @@ LINKS=(
     "kitty/macos-launch-services-cmdline|.config/kitty/macos-launch-services-cmdline"
     "herdr/config.toml|.config/herdr/config.toml"
     "herdr/bin/herdr-project|.local/bin/herdr-project"
+    "claude-change/change.mjs|.local/bin/claude-change"
 )
 
 usage() {
@@ -295,6 +296,11 @@ cmd_bootstrap() {
 
     step "Links"
     cmd_link --backup || warn "Some links failed. Run: ./install.sh status"
+
+    step "claude-change dependencies"
+    if ! (cd "$REPO/claude-change" && pnpm install --frozen-lockfile); then
+        warn "Could not install them. Run: cd $REPO/claude-change && pnpm install"
+    fi
 
     install_tmux_plugins
 

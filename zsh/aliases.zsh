@@ -89,6 +89,14 @@ tmux() {
 # ============================================================================
 # skips all permission prompts
 alias yolo='claude --dangerously-skip-permissions'
+# switches the Claude account: change | change <email> | change add
+alias change='claude-change'
+
+# ============================================================================
+# Antigravity
+# ============================================================================
+# skips all permission prompts
+alias gemini='agy --dangerously-skip-permissions'
 
 # ============================================================================
 # Caffeinate

@@ -64,6 +64,7 @@ helpme() {
   echo "    y             - yazi file manager"
   echo "    ports         - Show listening ports"
   echo "    pbc/pbp       - Clipboard copy/paste"
+  echo "    change        - Switch the Claude account (change add / list / remove)"
   echo ""
   echo "=== Git Functions ==="
   echo "  fbr             - Fuzzy branch checkout"
