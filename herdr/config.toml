@@ -19,6 +19,9 @@ prefix = "ctrl+s"
 # Config
 reload_config = ["prefix+r", "alt+r"]
 toggle_sidebar = ["prefix+b", "prefix+t"]
+# prefix+s goes to the workspace picker, so settings moves to prefix+comma (Cmd+,)
+settings = "prefix+comma"
+help = ["prefix+?", "prefix+shift+slash"]
 
 # Tabs (tmux windows)
 new_tab = ["prefix+c", "alt+t"]
@@ -48,14 +51,26 @@ resize_pane_right = "prefix+shift+l"
 # Panes: management
 close_pane = ["prefix+x", "alt+w"]
 zoom = "prefix+z"
+# Jump back to the last pane, also across tabs and workspaces (tmux last-pane)
+last_pane = "prefix+semicolon"
+# Clear the screen and the scrollback of the pane (Cmd+K)
+clear_pane = "prefix+ctrl+k"
 
 # Scrollback (tmux copy mode)
+copy_mode = "prefix+["
 edit_scrollback = ["prefix+e", "prefix+v"]
 
 # Workspaces (tmux sessions)
 workspace_picker = ["prefix+s", "prefix+w", "prefix+shift+s"]
 rename_workspace = ["prefix+shift+w", "prefix+shift+r"]
 new_workspace = "prefix+shift+n"
+previous_workspace = ["prefix+ctrl+p", "alt+shift+k"]
+next_workspace = ["prefix+ctrl+n", "alt+shift+j"]
+switch_workspace = "prefix+alt+1..9"
+
+# Agents: jump between the agents in the sidebar (prefix+o opens the last notification)
+next_agent = "prefix+a"
+previous_agent = "prefix+shift+a"
 
 # Navigate mode (workspace picker): j/k move the workspace list, h/l move panes
 navigate_workspace_up = ["up", "k"]
@@ -87,6 +102,12 @@ height = "80%"
 mouse_capture = true
 copy_on_select = true
 tab_bar_position = "top"
+# kitty reads this title to turn on the Cmd shortcuts (kitty/kitty.conf).
+# Keep the "herdr:" start.
+window_title = "herdr: {workspace} · {tab}"
+# Glyphs for agent state (blocked, working, done) instead of colored dots
+status_indicators = "symbols"
+show_agent_labels_on_pane_borders = true
 # tmux-style internal splitters
 pane_outer_borders = false
 pane_gaps = false
@@ -98,6 +119,15 @@ tab_bar_right = [
   { type = "command", command = "pmset -g batt | grep -Eo '[0-9]+%' | sed 's/^/󰁹 /'", interval_seconds = 60, timeout_seconds = 2 },
   { type = "datetime", format = " %I:%M %p" },
 ]
+
+# macOS notification when an agent in a background workspace finishes or needs input.
+# "system" uses terminal-notifier (Brewfile), so a click focuses kitty.
+[ui.toast]
+delivery = "system"
+delay_seconds = 1
+
+[ui.sound]
+enabled = true
 
 [advanced]
 # Large scrollback for Claude Code output (tmux history-limit 250000)

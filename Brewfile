@@ -14,6 +14,7 @@ brew "dust"                 # disk usage
 brew "fd"                   # file search (fzf, tmux-project)
 brew "fzf"                  # fuzzy finder (zsh, tmux scripts, tmux-fzf)
 brew "jq"                   # JSON processor for helper scripts
+brew "terminal-notifier"    # macOS notifications from herdr (ui.toast.delivery = "system")
 brew "lsd"                  # ls replacement (aliases, fzf-tab preview)
 brew "procs"                # ps replacement
 brew "ripgrep"              # text search (nvim pickers)
